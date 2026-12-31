@@ -909,3 +909,14 @@ footer p {
     box-shadow: 0 14px 30px #013d2633;
   }
 }
+
+@media (max-width: 800px) {
+  nav {
+    left: auto;
+    right: 4%;
+    width: 230px;
+    max-width: 80vw;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 14px 30px #013d2633;
+  }
+}
