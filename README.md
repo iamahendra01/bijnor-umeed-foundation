@@ -1,1 +1,0 @@
-# bijnor-umeed-foundation

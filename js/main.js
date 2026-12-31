@@ -9,6 +9,7 @@ function go(k){n=k;S.forEach((s,j)=>s.classList.toggle('on',j==k));D.forEach((d,
 $('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=[...f.querySelectorAll('input')].map(i=>i.placeholder+': '+i.value);open('https://wa.me/919412408290?text='+encodeURIComponent([f.dataset.t,...v].join('\n')))});
 $('.pic img').forEach(i=>i.onclick=()=>{const d=document.createElement('div');d.className='box';const c=new Image();c.src=i.src;c.alt=i.alt;d.append(c);d.onclick=()=>d.remove();document.body.append(d)});
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.box')?.remove()});
-const bar=document.body.appendChild(document.createElement('div'));bar.className='prog';
-addEventListener('scroll',()=>bar.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%',{passive:true});
 $('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+const head=document.querySelector('header'),hi=document.querySelector('.himg');
+const onScroll=()=>{head.classList.toggle('solid',scrollY>30);if(hi&&innerWidth>850&&!matchMedia('(prefers-reduced-motion:reduce)').matches)hi.style.transform=`translateY(${Math.min(scrollY*.08,50)}px)`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
